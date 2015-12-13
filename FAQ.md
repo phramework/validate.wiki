@@ -3,11 +3,11 @@
 in PHP
 ```lang=php
 $validator = new ArrayValidator(
-    1,
-    2,
-    new EnumValidator(['one', 'two', 'three', 'four'], true),
-    true,
-    false
+    1, //minItems
+    2, //maxItems
+    new EnumValidator(['one', 'two', 'three', 'four'], true), //Items
+    true, //uniqueItems
+    false //additionalItems
 );
 ```
 
