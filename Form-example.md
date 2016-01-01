@@ -1,3 +1,6 @@
+The following example shows how to use the library to validate the form.
+`$formData` object data can alternative use php inputs like `$_POST` superglobal.
+
 ```php
 <?php
 
@@ -14,7 +17,7 @@ use \Phramework\Validate\UnsignedIntegerValidator;
  * @throws Phramework\Exceptions\MissingParametersException
  * @throws Phramework\Exceptions\IncorrectParametersException
  */
-function registration()
+function registrationData()
 {
     $validationModel = new ObjectValidator(
         [
@@ -32,15 +35,35 @@ function registration()
         false //additionalProperties
     );
 
-    $value = $validationModel->parse((object)[
+    $formData = (object)[
         'email'      => 'nohponex@gmail.com',
         'name'       => 'Xenofon Spafaridis',
         'birth_date' => '1900-01-01',
         'frequency'  => '4'
-    ]);
+    ];
+
+    $value = $validationModel->parse(formData);
 
     return $value;
 }
 
-registration();
+$value = registrationData();
+
+var_dump($value);
+```
+The above example will output:
+
+```
+class stdClass#9 (5) {
+  public $email =>
+  string(18) "nohponex@gmail.com"
+  public $name =>
+  string(18) "Xenofon Spafaridis"
+  public $birth_date =>
+  string(10) "1991-08-23"
+  public $frequency =>
+  int(4)
+  public $newsletter =>
+  bool(false)
+}
 ```
