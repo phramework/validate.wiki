@@ -20,7 +20,7 @@ use \Phramework\Validate\UnsignedIntegerValidator;
 function registrationData()
 {
     $validationModel = new ObjectValidator(
-        [
+        (object) [
             'email'      => new EmailValidator(3, 100),
             'name'       => new StringValidator(3, 100),
             'birth_date' => new DateValidator(),
@@ -35,7 +35,7 @@ function registrationData()
         false //additionalProperties
     );
 
-    $formData = (object)[
+    $formData = (object) [
         'email'      => 'nohponex@gmail.com',
         'name'       => 'Xenofon Spafaridis',
         'birth_date' => '1900-01-01',
